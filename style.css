@@ -54,6 +54,13 @@ p { margin: 0 0 .8em; }
 }
 .titel { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0; }
 .sub { margin: 4px 0 0; opacity: .9; }
+.kopf-rechts { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.logo { display: block; height: 50px; width: auto; background: #FFFFFF; padding: 8px 12px; border-radius: 8px; box-sizing: content-box; }
+@media (max-width: 600px) {
+  .kopf-rechts { display: contents; }
+  .logo { order: -1; margin-left: auto; height: 32px; }
+  .kopf-innen > div:first-child { flex-basis: 100%; }
+}
 .rolle { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .rolle select { min-width: 9em; }
 .nav {
