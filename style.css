@@ -1,18 +1,22 @@
 :root {
+  /* Farben aus dem Gewobag-Folienmaster (Theme "Gewobag - Farben") */
   color-scheme: light dark;
-  --bg: light-dark(#ffffff, #101418);
-  --flaeche: light-dark(#f3f4f6, #1a2027);
-  --linie: light-dark(#d5d9de, #333b44);
-  --ink: light-dark(#101418, #eef1f4);
-  --leise: light-dark(#4a5561, #a9b3bd);
-  --akzent: light-dark(#005a9c, #7cc0ff);
-  --akzent-ink: light-dark(#ffffff, #0b1620);
-  --gruen: light-dark(#1d7a3a, #5fd38a);
-  --gelb: light-dark(#a86a00, #ffcc4d);
-  --rot: light-dark(#b42318, #ff8a80);
-  --fehler-bg: light-dark(#fdecea, #3a1a18);
-  --warn-bg: light-dark(#fff6dc, #3a2f10);
-  --ok-bg: light-dark(#e6f4ea, #12301d);
+  --violett: #782666; --anthrazit: #3B3B38; --gelb-marke: #FFDB05; --cyan: #29CCF0; --grau: #858584;
+  --bg: light-dark(#ffffff, #262624);
+  --flaeche: light-dark(#F2F2F2, #31312e);
+  --linie: light-dark(#DCDCDC, #4a4a47);
+  --ink: light-dark(#3B3B38, #ffffff);
+  --leise: light-dark(#3B3B38, #DCDCDC);
+  --akzent: #782666;
+  --akzent-ink: #ffffff;
+  --link: light-dark(#782666, #29CCF0);
+  --fokus: light-dark(#782666, #FFDB05);
+  --gruen: #2DBC67;
+  --gelb: #FFDB05;
+  --rot: #F9375F;
+  --fehler-bg: light-dark(#fee7ec, #4a2029);
+  --warn-bg: light-dark(#fff8cc, #48400f);
+  --ok-bg: light-dark(#e5f8fd, #123e48);
 }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
@@ -45,7 +49,7 @@ p { margin: 0 0 .8em; }
   background: transparent; color: inherit; border: 0; border-bottom: 3px solid transparent;
   border-radius: 0; padding: 10px 12px; font-weight: 600;
 }
-.nav button[aria-current=page] { border-bottom-color: currentColor; }
+.nav button[aria-current=page] { border-bottom-color: var(--gelb-marke); }
 
 main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 48px; }
 main:focus { outline: none; }
@@ -61,10 +65,10 @@ button {
   min-height: 44px; padding: 8px 16px; border-radius: 6px; cursor: pointer;
   border: 1px solid var(--akzent); background: var(--akzent); color: var(--akzent-ink); font-weight: 600;
 }
-button.leise { background: transparent; color: var(--akzent); }
+button.leise { background: transparent; color: var(--link); border-color: var(--link); }
 .kopf button.leise { color: inherit; border-color: currentColor; }
-button.gefahr { background: var(--rot); border-color: var(--rot); color: #fff; }
-button.link { background: none; border: 0; padding: 0; min-height: 0; color: var(--akzent); text-decoration: underline; font-weight: 600; }
+button.gefahr { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+button.link { background: none; border: 0; padding: 0; min-height: 0; color: var(--link); text-decoration: underline; font-weight: 600; }
 select, input, textarea {
   min-height: 44px; padding: 8px 10px; border: 1px solid var(--linie); border-radius: 6px;
   background: var(--bg); color: var(--ink); width: 100%;
@@ -72,7 +76,8 @@ select, input, textarea {
 .kopf select { width: auto; background: var(--bg); color: var(--ink); }
 textarea { min-height: 88px; resize: vertical; }
 input[type=checkbox] { width: 24px; height: 24px; min-height: 0; }
-:focus-visible { outline: 3px solid var(--gelb); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
+.kopf :focus-visible { outline-color: var(--gelb-marke); }
 [aria-invalid=true] { border-color: var(--rot); border-width: 2px; }
 
 .leiste { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 16px; }
@@ -90,7 +95,7 @@ td.zahl, th.zahl { text-align: right; white-space: nowrap; }
 td.name { min-width: 14em; overflow-wrap: anywhere; }
 
 .ampel { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; font-weight: 600; }
-.ampel::before { content: ""; width: .8em; height: .8em; border-radius: 50%; background: var(--leise); }
+.ampel::before { content: ""; width: .8em; height: .8em; border-radius: 50%; background: var(--grau); box-shadow: 0 0 0 1px var(--anthrazit); }
 .ampel.gruen::before { background: var(--gruen); }
 .ampel.gelb::before { background: var(--gelb); }
 .ampel.rot::before { background: var(--rot); }
@@ -98,12 +103,12 @@ td.name { min-width: 14em; overflow-wrap: anywhere; }
   display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .85rem; font-weight: 600;
   background: var(--flaeche); border: 1px solid var(--linie); white-space: nowrap; margin: 0 4px 4px 0;
 }
-.marke.warn { background: var(--warn-bg); border-color: var(--gelb); }
+.marke.warn { background: var(--gelb-marke); border-color: var(--gelb-marke); color: var(--anthrazit); }
 
 .meldung { padding: 12px 16px; border-radius: 6px; margin: 0 0 16px; border-left: 5px solid; }
 .meldung.fehler { background: var(--fehler-bg); border-color: var(--rot); }
 .meldung.warn { background: var(--warn-bg); border-color: var(--gelb); }
-.meldung.ok { background: var(--ok-bg); border-color: var(--gruen); }
+.meldung.ok { background: var(--ok-bg); border-color: var(--cyan); }
 .meldung ul { margin: 4px 0 0; padding-left: 1.2em; }
 .leer { padding: 24px; background: var(--flaeche); border-radius: 6px; }
 
