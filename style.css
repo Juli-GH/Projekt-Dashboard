@@ -95,10 +95,11 @@ td.zahl, th.zahl { text-align: right; white-space: nowrap; }
 td.name { min-width: 14em; overflow-wrap: anywhere; }
 
 .ampel { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; font-weight: 600; }
-.ampel::before { content: ""; width: .8em; height: .8em; border-radius: 50%; background: var(--grau); box-shadow: 0 0 0 1px var(--anthrazit); }
-.ampel.gruen::before { background: var(--gruen); }
-.ampel.gelb::before { background: var(--gelb); }
-.ampel.rot::before { background: var(--rot); }
+/* Ampel: Form und Wort tragen die Bedeutung, Farbe unterstützt nur (rot-grün-sicher) */
+.ampel::before { content: "●" / ""; font-size: 1.1em; line-height: 1; color: var(--grau); -webkit-text-stroke: 1px var(--anthrazit); }
+.ampel.gruen::before { content: "●" / ""; color: var(--gruen); }
+.ampel.gelb::before { content: "▲" / ""; color: var(--gelb); }
+.ampel.rot::before { content: "■" / ""; color: var(--rot); }
 .marke {
   display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .85rem; font-weight: 600;
   background: var(--flaeche); border: 1px solid var(--linie); white-space: nowrap; margin: 0 4px 4px 0;
