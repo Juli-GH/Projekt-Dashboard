@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt-Dashboard</title>
+<meta name="claude:search" content="Prototyp eines Projekt-Dashboards für den monatlichen Statusbericht. Die Projektleitung meldet Ampel, Fortschritt, Prognosen und Kosten, das Projektportfoliomanagement prüft und gibt frei, alle Lesenden sehen den freigegebenen Stand in einer filterbaren Tabelle. Mit Rollen-Umschalter, Detailansicht mit Verlauf und CSV-Export, nur mit erfundenen Testdaten.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kopf">
+  <div class="kopf-innen">
+    <div>
+      <h1 class="titel">Projekt-Dashboard</h1>
+      <p class="sub">Prototyp mit erfundenen Testdaten · Berichtsmonat <span id="monat">–</span></p>
+    </div>
+    <div class="rolle">
+      <label for="rolle">Rolle</label>
+      <select id="rolle">
+        <option value="lesend">Lesende</option>
+        <option value="pl">Projektleitung</option>
+        <option value="ppm">PPM</option>
+      </select>
+      <label for="pl-wahl" id="pl-label" hidden>Ich bin</label>
+      <select id="pl-wahl" hidden></select>
+    </div>
+  </div>
+  <nav id="nav" class="nav" aria-label="Ansichten"></nav>
+</header>
+
+<main id="inhalt" tabindex="-1">
+  <p class="laden">Daten werden geladen …</p>
+</main>
+
+<footer class="fuss">
+  <p>Eingaben werden nur in diesem Browser gespeichert. Andere Personen sehen sie nicht.</p>
+  <button type="button" class="leise" data-aktion="reset-frage">Testdaten zurücksetzen</button>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dialog-titel">
+  <h2 id="dialog-titel">Testdaten zurücksetzen?</h2>
+  <p>Alle Eingaben in diesem Browser gehen verloren. Danach gilt wieder der Stand aus daten.json.</p>
+  <div class="knoepfe">
+    <button type="button" data-aktion="reset-ja" class="gefahr">Zurücksetzen</button>
+    <button type="button" data-aktion="reset-nein">Abbrechen</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
