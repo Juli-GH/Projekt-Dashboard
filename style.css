@@ -1,22 +1,37 @@
 :root {
-  /* Farben aus dem Gewobag-Folienmaster (Theme "Gewobag - Farben") */
+  /* Gewobag UI Farbpalette, Variante B · V11 (alle Abstufungen) */
+  --primary-50: #E8F6FA; --primary-100: #D8F0F7; --primary-200: #B7E3EF; --primary-350: #81D0E4;
+  --primary-500: #3ABDD8; /* Marke */ --primary-600: #0391A9; --primary-700: #006678; --primary-800: #003E49;
+  --neutral-50: #F7F6F5; --neutral-100: #EBEAE9; --neutral-200: #D2D1D0; /* Marke */ --neutral-350: #AAA9A8;
+  --neutral-500: #7F7E7D; --neutral-600: #5F5E5D; --neutral-700: #3B3B38; /* Marke */ --neutral-800: #1A1A19;
+  --accent-50: #F7EFF4; --accent-100: #EBDCE5; --accent-200: #D3B6C9; --accent-350: #AE80A0;
+  --accent-500: #884B79; --accent-600: #6E2860; /* Marke */ --accent-700: #4B1040; --accent-800: #290022;
+  --warning-50: #FDF8D8; --warning-100: #FBF3C8; --warning-200: #F6E9A7; --warning-350: #F1DA6F;
+  --warning-500: #ECC900; /* Marke */ --warning-650: #AC8200; --warning-800: #694400;
+  --success-50: #E0F4EA; --success-100: #CDEDDC; --success-200: #A8DEBF; --success-350: #6FC691;
+  --success-500: #2EAD5E; /* Marke */ --success-650: #007739; --success-800: #00431D;
+  --error-50: #FAE4E8; --error-100: #FAD2D9; --error-200: #F7AFBA; --error-350: #EE7889;
+  --error-500: #E03355; /* Marke */ --error-650: #A90135; --error-800: #6B001E;
+
+  /* Semantische Tokens (hell / dunkel) */
   color-scheme: light dark;
-  --violett: #782666; --anthrazit: #3B3B38; --gelb-marke: #FFDB05; --cyan: #29CCF0; --grau: #858584;
-  --bg: light-dark(#ffffff, #262624);
-  --flaeche: light-dark(#F2F2F2, #31312e);
-  --linie: light-dark(#DCDCDC, #4a4a47);
-  --ink: light-dark(#3B3B38, #ffffff);
-  --leise: light-dark(#3B3B38, #DCDCDC);
-  --akzent: #782666;
-  --akzent-ink: #ffffff;
-  --link: light-dark(#782666, #29CCF0);
-  --fokus: light-dark(#782666, #FFDB05);
-  --gruen: #2DBC67;
-  --gelb: #FFDB05;
-  --rot: #F9375F;
-  --fehler-bg: light-dark(#fee7ec, #4a2029);
-  --warn-bg: light-dark(#fff8cc, #48400f);
-  --ok-bg: light-dark(#e5f8fd, #123e48);
+  --bg: light-dark(var(--neutral-50), var(--neutral-800));            /* Seitenhintergrund */
+  --flaeche-weiss: light-dark(#FFFFFF, var(--neutral-700));            /* Eingabefelder, Dialog */
+  --flaeche: light-dark(var(--neutral-100), var(--neutral-700));       /* Tabellenkopf, leere Zustände */
+  --linie: light-dark(var(--neutral-200), var(--neutral-600));
+  --linie-stark: light-dark(var(--neutral-350), var(--neutral-500));
+  --ink: light-dark(var(--neutral-800), var(--neutral-50));            /* Haupttext */
+  --leise: light-dark(var(--neutral-600), var(--neutral-200));         /* Sekundärer Text */
+  --kopf: light-dark(var(--primary-700), var(--primary-800));          /* Kopfzeile, weiße Schrift */
+  --cta: var(--primary-500); --cta-ink: var(--neutral-800); --cta-hover: var(--primary-350);
+  --link: light-dark(var(--primary-700), var(--primary-350));
+  --outline-rand: light-dark(var(--primary-350), var(--primary-600));
+  --fokus: light-dark(var(--accent-500), var(--accent-350));
+  --gruen: var(--success-500); --gelb: var(--warning-500); --rot: var(--error-500);
+  --fehler-rand: light-dark(var(--error-650), var(--error-350));
+  --fehler-bg: light-dark(var(--error-50), var(--error-800));
+  --warn-bg: light-dark(var(--warning-50), var(--warning-800));
+  --ok-bg: light-dark(var(--success-50), var(--success-800));
 }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
@@ -32,7 +47,7 @@ h2 { font-size: 1.5rem; }
 h3 { font-size: 1.1rem; margin-top: 1.5em; }
 p { margin: 0 0 .8em; }
 
-.kopf { background: var(--akzent); color: var(--akzent-ink); }
+.kopf { background: var(--kopf); color: #FFFFFF; }
 .kopf-innen {
   max-width: 1240px; margin: 0 auto; padding: 20px 16px 12px;
   display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between;
@@ -49,7 +64,8 @@ p { margin: 0 0 .8em; }
   background: transparent; color: inherit; border: 0; border-bottom: 3px solid transparent;
   border-radius: 0; padding: 10px 12px; font-weight: 600;
 }
-.nav button[aria-current=page] { border-bottom-color: var(--gelb-marke); }
+.nav button:hover { background: rgb(255 255 255 / .12); border-color: transparent; }
+.nav button[aria-current=page], .nav button[aria-current=page]:hover { border-bottom-color: var(--warning-500); }
 
 main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 48px; }
 main:focus { outline: none; }
@@ -63,22 +79,27 @@ main:focus { outline: none; }
 button, select, input, textarea { font: inherit; font-size: 16px; }
 button {
   min-height: 44px; padding: 8px 16px; border-radius: 6px; cursor: pointer;
-  border: 1px solid var(--akzent); background: var(--akzent); color: var(--akzent-ink); font-weight: 600;
+  border: 1px solid var(--cta); background: var(--cta); color: var(--cta-ink); font-weight: 600;
 }
-button.leise { background: transparent; color: var(--link); border-color: var(--link); }
+button:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
+button:disabled { background: var(--neutral-200); border-color: var(--neutral-200); color: var(--neutral-600); cursor: not-allowed; }
+button.leise { background: transparent; color: var(--link); border: 1.5px solid var(--outline-rand); }
+button.leise:hover { background: light-dark(var(--primary-50), var(--primary-800)); }
+.kopf button.leise, .fuss button.leise { border-color: var(--linie-stark); }
 .kopf button.leise { color: inherit; border-color: currentColor; }
-button.gefahr { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-button.link { background: none; border: 0; padding: 0; min-height: 0; color: var(--link); text-decoration: underline; font-weight: 600; }
+button.gefahr { background: var(--error-50); border-color: var(--error-200); color: var(--error-800); }
+button.gefahr:hover { background: var(--error-200); }
+button.link, button.link:hover { background: none; border: 0; padding: 0; min-height: 0; color: var(--link); text-decoration: underline; font-weight: 600; }
 select, input, textarea {
   min-height: 44px; padding: 8px 10px; border: 1px solid var(--linie); border-radius: 6px;
-  background: var(--bg); color: var(--ink); width: 100%;
+  background: var(--flaeche-weiss); color: var(--ink); width: 100%;
 }
-.kopf select { width: auto; background: var(--bg); color: var(--ink); }
+.kopf select { width: auto; }
 textarea { min-height: 88px; resize: vertical; }
 input[type=checkbox] { width: 24px; height: 24px; min-height: 0; }
 :focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; }
-.kopf :focus-visible { outline-color: var(--gelb-marke); }
-[aria-invalid=true] { border-color: var(--rot); border-width: 2px; }
+.kopf :focus-visible { outline-color: var(--warning-500); }
+[aria-invalid=true] { border-color: var(--fehler-rand); border-width: 2px; }
 
 .leiste { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 16px; }
 .leiste > div { flex: 1 1 200px; max-width: 320px; }
@@ -96,7 +117,7 @@ td.name { min-width: 14em; overflow-wrap: anywhere; }
 
 .ampel { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; font-weight: 600; }
 /* Ampel: Form und Wort tragen die Bedeutung, Farbe unterstützt nur (rot-grün-sicher) */
-.ampel::before { content: "●" / ""; font-size: 1.1em; line-height: 1; color: var(--grau); -webkit-text-stroke: 1px var(--anthrazit); }
+.ampel::before { content: "●" / ""; font-size: 1.1em; line-height: 1; color: var(--neutral-500); -webkit-text-stroke: 1px var(--neutral-700); }
 .ampel.gruen::before { content: "●" / ""; color: var(--gruen); }
 .ampel.gelb::before { content: "▲" / ""; color: var(--gelb); }
 .ampel.rot::before { content: "■" / ""; color: var(--rot); }
@@ -104,12 +125,12 @@ td.name { min-width: 14em; overflow-wrap: anywhere; }
   display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .85rem; font-weight: 600;
   background: var(--flaeche); border: 1px solid var(--linie); white-space: nowrap; margin: 0 4px 4px 0;
 }
-.marke.warn { background: var(--gelb-marke); border-color: var(--gelb-marke); color: var(--anthrazit); }
+.marke.warn { background: var(--warning-500); border-color: var(--warning-500); color: var(--neutral-800); }
 
 .meldung { padding: 12px 16px; border-radius: 6px; margin: 0 0 16px; border-left: 5px solid; }
-.meldung.fehler { background: var(--fehler-bg); border-color: var(--rot); }
+.meldung.fehler { background: var(--fehler-bg); border-color: var(--error-500); }
 .meldung.warn { background: var(--warn-bg); border-color: var(--gelb); }
-.meldung.ok { background: var(--ok-bg); border-color: var(--cyan); }
+.meldung.ok { background: var(--ok-bg); border-color: var(--success-500); }
 .meldung ul { margin: 4px 0 0; padding-left: 1.2em; }
 .leer { padding: 24px; background: var(--flaeche); border-radius: 6px; }
 
@@ -126,7 +147,7 @@ dl.daten dt { font-weight: 600; color: var(--leise); }
 dl.daten dd { margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 600px) { dl.daten { grid-template-columns: 1fr; } dl.daten dd { margin-bottom: 6px; } }
 
-dialog { border: 1px solid var(--linie); border-radius: 8px; max-width: 28rem; background: var(--bg); color: var(--ink); }
+dialog { border: 1px solid var(--linie); border-radius: 8px; max-width: 28rem; background: var(--flaeche-weiss); color: var(--ink); }
 dialog::backdrop { background: rgb(0 0 0 / .45); }
 
 @media (max-width: 600px) {
